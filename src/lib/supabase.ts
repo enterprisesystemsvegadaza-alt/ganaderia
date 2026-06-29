@@ -20,6 +20,7 @@ export interface Profile {
   full_name: string;
   role: Role;
   active: boolean;
+  created_by: string | null;
   created_at: string;
 }
 

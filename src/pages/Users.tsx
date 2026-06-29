@@ -63,7 +63,12 @@ export function UsersPage() {
           email: form.email.trim(),
           password: form.password,
           options: {
-            data: { full_name: form.full_name.trim(), role: form.role },
+            data: {
+              full_name: form.full_name.trim(),
+              role: form.role,
+              active: form.active,
+              created_by: user?.id,
+            },
           },
         });
 
@@ -75,17 +80,6 @@ export function UsersPage() {
         if (!createdUserId) {
           throw new Error('No se pudo crear el usuario. Revisa la configuración de Auth en Supabase.');
         }
-
-        const { error: pe } = await supabase
-          .from('profiles')
-          .upsert({
-            id: createdUserId,
-            email: form.email.trim(),
-            full_name: form.full_name.trim(),
-            role: form.role,
-            active: form.active,
-          }, { onConflict: 'id' });
-        if (pe) throw pe;
       }
 
       setSaving(false);
